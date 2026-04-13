@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { pixelpurl } from '../fonts'
 import { useAuth } from '@/lib/auth-context'
 
-const GAME_DURATION = 60
+
 const WORD_LIST = [
   'goblin', 'slime', 'dragon', 'behemoth', 'grimoire', 'vampire',
   'elf', 'orc', 'golem', 'lich', 'wyvern', 'chimera',
@@ -26,7 +26,8 @@ interface GamePanelProps {
 }
 
 export default function GamePanel({ onSlimeAnimation, onGameComplete, isGuest }: GamePanelProps) {
-  const [time, setTime] = useState(GAME_DURATION)
+  const [selectedTime, setSelectedTime] = useState(60)
+  const [time, setTime] = useState(60)
   const [correctWords, setCorrectWords] = useState(0)
   const [totalAttempts, setTotalAttempts] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -48,7 +49,7 @@ export default function GamePanel({ onSlimeAnimation, onGameComplete, isGuest }:
 
   const { saveScore, user } = useAuth()
 
-  const wpm = Math.round(correctWords / (GAME_DURATION / 60))
+  const wpm = selectedTime > 0 ? Math.round(correctWords / (selectedTime / 60)) : 0
   const accuracy = totalAttempts > 0 ? Math.round((correctWords / totalAttempts) * 100) : 100
 
   const showNewWord = () => {
@@ -115,7 +116,7 @@ export default function GamePanel({ onSlimeAnimation, onGameComplete, isGuest }:
   }
 
   const startGame = () => {
-    setTime(GAME_DURATION)
+    setTime(selectedTime)
     setCorrectWords(0)
     setTotalAttempts(0)
     setCombo(0)
@@ -150,7 +151,7 @@ export default function GamePanel({ onSlimeAnimation, onGameComplete, isGuest }:
     if (timerRef.current) clearInterval(timerRef.current)
     inputRef.current?.blur()
     
-    const finalWpm = Math.round(correctWords / (GAME_DURATION / 60))
+    const finalWpm = selectedTime > 0 ? Math.round(correctWords / (selectedTime / 60)) : 0
     const finalAccuracy = totalAttempts > 0 ? Math.round((correctWords / totalAttempts) * 100) : 100
     
     setLastWpm(finalWpm)
@@ -226,6 +227,29 @@ export default function GamePanel({ onSlimeAnimation, onGameComplete, isGuest }:
       <p className="subtitle">
         {isGuest ? 'Playing as Guest' : user?.displayName ? `Welcome back, ${user.displayName}!` : 'Words Per Minute Test'}
       </p>
+
+      {/* Time Selection */}
+      <div className="flex justify-center gap-4 mb-4">
+        {[15, 30, 60].map((t) => (
+          <button
+            key={t}
+            onClick={() => {
+              if (!isPlaying) {
+                setSelectedTime(t)
+                setTime(t)
+              }
+            }}
+            disabled={isPlaying}
+            className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 border ${
+              selectedTime === t
+                ? 'bg-purple-600/80 border-purple-400 text-white shadow-[0_0_15px_rgba(147,51,234,0.5)]'
+                : 'bg-slate-800/50 border-slate-700 text-slate-400 hover:text-white hover:bg-slate-700/50'
+            } ${isPlaying ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
+          >
+            {t}s
+          </button>
+        ))}
+      </div>
 
       <div
         className="game-panel"

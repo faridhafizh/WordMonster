@@ -10,7 +10,7 @@
 ## ✨ Features
 
 ### 🎯 Core Gameplay
-- **60-Second Challenge**: Type as many words as you can in 60 seconds
+- **Flexible Time Challenges**: Choose between 15s, 30s, or 60s typing tests.
 - **WPM Calculation**: Real-time words per minute tracking
 - **Accuracy Tracking**: Monitor your typing precision
 - **Combo System**: Build streaks for visual feedback
@@ -138,7 +138,7 @@ service cloud.firestore {
 2. **Type Words**: Match the displayed word exactly
 3. **Press Space**: Submit each word with spacebar
 4. **Build Combos**: Get 5+ consecutive correct for bonus feedback
-5. **Finish**: After 60 seconds, view your results
+5. **Finish**: After your selected time, view your results
 6. **Compete**: Logged-in users auto-save to leaderboard
 
 ---
@@ -147,7 +147,7 @@ service cloud.firestore {
 
 | Technology | Purpose |
 |------------|---------|
-| **Next.js 14** | React framework with App Router |
+| **Next.js 16** | React framework with App Router |
 | **Firebase Auth** | User authentication (Google/GitHub) |
 | **Firestore** | Real-time database for scores |
 | **Tailwind CSS 4** | Utility-first styling |
